@@ -1,11 +1,23 @@
 "use client";
 
 import { useState } from "react";
+import type { PhotoDisplay } from "@/lib/photo-display";
 
-export function Photo({ src, alt, fallback }: { src: string; alt: string; fallback: string }) {
+type PhotoProps = {
+  src: string;
+  alt: string;
+  fallback: string;
+  fit?: PhotoDisplay["fit"];
+  variant?: PhotoDisplay["variant"];
+};
+
+export function Photo({ src, alt, fallback, fit = "cover", variant }: PhotoProps) {
   const [visible, setVisible] = useState(Boolean(src));
+  const className = ["photo", fit === "contain" ? "photo--contain" : "", variant === "logo-banner" ? "photo--logo-banner" : ""]
+    .filter(Boolean)
+    .join(" ");
   return (
-    <div className="photo">
+    <div className={className}>
       {visible ? (
         <img src={src} alt={alt} onError={() => setVisible(false)} />
       ) : (

@@ -15,8 +15,10 @@ export const SAMPLE_LISTINGS: Listing[] = [
     whatsapp: "+91 98386 17502",
     hours: "Mon-Thu & Sat: 9:00 AM - 9:00 PM | Fri: 10:00 AM - 9:00 PM",
     description:
-      "Sparrow Design means Special Design! Varanasi graphic design studio led by Rameshwar Sharma with 24+ years of experience in branding, flyers, brochures, Hindi content, and custom wooden, aluminium, and tabletop standees.",
+      "Sparrow Design means Special Design! Varanasi graphic & video studio and social-media creative graphic designer led by Rameshwar Sharma, with 24+ years in branding, reels and motion, flyers, brochures, Hindi content, and custom wooden, aluminium, and tabletop standees.",
     services: [
+      "Graphic & Video",
+      "Social Media Creatives",
       "Graphic Design",
       "Branding & Logos",
       "Flyers & Brochures",
@@ -31,7 +33,7 @@ export const SAMPLE_LISTINGS: Listing[] = [
     verified: true,
     premium: true,
     featured: true,
-    photo: "",
+    photo: "/photos/sparrow-design-logo.jpg",
     sample: false,
     wantsDesign: false,
   },

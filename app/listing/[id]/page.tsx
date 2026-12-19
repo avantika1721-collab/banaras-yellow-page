@@ -6,6 +6,7 @@ import { Photo } from "@/components/Photo";
 import { ShareButton } from "@/components/ShareButton";
 import { categoryName, planLabel } from "@/lib/catalog";
 import { getListing, toPublic } from "@/lib/listings";
+import { photoDisplayFor } from "@/lib/photo-display";
 import { isListingId } from "@/lib/validators";
 
 export const runtime = "nodejs";
@@ -30,11 +31,18 @@ export default async function ListingPage({ params, searchParams }: Params) {
   const pub = toPublic(listing);
   const listed = query.listed === "1" || (Array.isArray(query.listed) && query.listed[0] === "1");
   const category = categoryName(listing.category);
+  const photoDisplay = photoDisplayFor(listing.photo);
 
   return (
     <main id="content" className="detail">
       <div className="detail-photo">
-        <Photo src={listing.photo} alt={`${listing.name} in ${listing.locality}`} fallback={category} />
+        <Photo
+          src={listing.photo}
+          alt={`${listing.name} in ${listing.locality}`}
+          fallback={category}
+          fit={photoDisplay.fit}
+          variant={photoDisplay.variant}
+        />
       </div>
       {listed ? <p className="notice">This business is on the directory and can be found in search.</p> : null}
       {listing.sample ? (

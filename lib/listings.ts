@@ -70,12 +70,15 @@ export function toPublic(listing: Listing): PublicListing {
   return rest;
 }
 
-const ORDER = `order by is_featured desc,
+const ORDER = `order by case when id = 'sparrow-design-varanasi' then 0 else 1 end,
+  is_featured desc,
   case plan when 'plus' then 0 when 'premium' then 1 when 'founding' then 2 else 3 end,
   name asc`;
 
 function sortListings(listings: Listing[]): Listing[] {
   return [...listings].sort((a, b) => {
+    if (a.id === "sparrow-design-varanasi") return -1;
+    if (b.id === "sparrow-design-varanasi") return 1;
     if (a.featured !== b.featured) return a.featured ? -1 : 1;
     const byPlan = planRank(a.plan) - planRank(b.plan);
     if (byPlan !== 0) return byPlan;

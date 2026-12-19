@@ -14,6 +14,7 @@ import {
 } from "@/lib/catalog";
 import type { PublicListing } from "@/lib/listings";
 import { DESK_PHONE_DISPLAY, DESK_TEL, DESK_WHATSAPP } from "@/lib/links";
+import { photoDisplayFor } from "@/lib/photo-display";
 import { Icon } from "./Icons";
 import { ListingCard } from "./ListingCard";
 import { Photo } from "./Photo";
@@ -272,9 +273,17 @@ export function HomeDirectory({ listings, initial }: { listings: PublicListing[]
             <h2 id="featured-title">On the front of the directory</h2>
           </div>
           <div className="feature-row">
-            {featured.map((listing) => (
+            {featured.map((listing) => {
+              const photoDisplay = photoDisplayFor(listing.photo);
+              return (
               <a key={listing.id} className="feature-card" href={`/listing/${listing.id}`}>
-                <Photo src={listing.photo} alt="" fallback={categoryName(listing.category)} />
+                <Photo
+                  src={listing.photo}
+                  alt=""
+                  fallback={categoryName(listing.category)}
+                  fit={photoDisplay.fit}
+                  variant={photoDisplay.variant}
+                />
                 <span>
                   <strong>{listing.name}</strong>
                   <em>
@@ -282,7 +291,8 @@ export function HomeDirectory({ listings, initial }: { listings: PublicListing[]
                   </em>
                 </span>
               </a>
-            ))}
+              );
+            })}
           </div>
         </section>
       )}
