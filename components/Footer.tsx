@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/BrandLogo";
 import { HUBS, searchCategories } from "@/lib/catalog";
 import { DESK_PHONE_DISPLAY, DESK_TEL, DESK_WHATSAPP } from "@/lib/links";
 
@@ -6,7 +7,10 @@ export function Footer() {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div>
-          <p className="footer-mark">BANARAS YELLOW PAGE</p>
+          <div className="footer-brand">
+            <BrandLogo size={44} title="Banaras Yellow Page" />
+            <p className="footer-mark">BANARAS YELLOW PAGE</p>
+          </div>
           <p className="hindi footer-hindi">हर जरूरत का एक पता!</p>
           <p>The Digital Yellow Pages & City Discovery Platform of Banaras.</p>
           <p>

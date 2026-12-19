@@ -76,15 +76,10 @@ h1, h2, h3, p { margin: 0; }
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand-mark {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--ink);
-  color: var(--csk-yellow);
-  font-family: var(--font-display), Georgia, serif;
-  font-weight: 650;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  display: block;
 }
 .brand-text { display: flex; flex-direction: column; }
 .brand-name { font-size: 1.05rem; }
@@ -445,6 +440,13 @@ textarea { min-height: 120px; resize: vertical; }
 .site-footer a { color: #ffffff; }
 .site-footer a:hover { color: var(--csk-yellow); }
 .footer-grid { display: grid; gap: 22px; }
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.footer-brand .footer-mark { margin: 0; }
 .footer-mark { font-family: var(--font-display), Georgia, serif; font-size: 1.4rem; }
 .footer-hindi { font-size: 1.25rem; margin: 4px 0; }
 .footer-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
