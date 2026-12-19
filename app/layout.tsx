@@ -25,15 +25,21 @@ const hindi = Tiro_Devanagari_Hindi({
 
 export const metadata: Metadata = {
   title: {
-    default: "Banaras Yellow Page",
-    template: "%s · Banaras Yellow Page",
+    default: "BANARAS YELLOW PAGE",
+    template: "%s · BANARAS YELLOW PAGE",
   },
   description:
     "Search any business in Banaras. The digital yellow pages and city discovery platform of Varanasi, for banarasyellowpage.com and banarasyellowpage.in.",
+  openGraph: {
+    title: "BANARAS YELLOW PAGE",
+    description:
+      "Search any business in Banaras. The digital yellow pages and city discovery platform of Varanasi.",
+    siteName: "BANARAS YELLOW PAGE",
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F3EADF",
+  themeColor: "#F9CD05",
   width: "device-width",
   initialScale: 1,
 };

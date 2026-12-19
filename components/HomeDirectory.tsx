@@ -120,6 +120,7 @@ export function HomeDirectory({ listings, initial }: { listings: PublicListing[]
   return (
     <div className="directory">
       <section className="hero">
+        <p className="hero-brand">BANARAS YELLOW PAGE</p>
         <p className="hindi hero-hindi">हर जरूरत का एक पता!</p>
         <p className="hero-tagline">The Digital Yellow Pages & City Discovery Platform of Banaras</p>
         <h1>Search Any Business in Banaras</h1>

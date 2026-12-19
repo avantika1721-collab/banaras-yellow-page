@@ -5,7 +5,7 @@ export default function NotFound() {
       <p>Try a search from the home page.</p>
       <p>
         <a className="btn btn-gold" href="/">
-          Back to Banaras Yellow Page
+          Back to BANARAS YELLOW PAGE
         </a>
       </p>
     </main>

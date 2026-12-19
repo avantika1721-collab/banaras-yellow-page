@@ -56,7 +56,7 @@ export const DESK_TEL = "tel:+919838617502";
 export const DESK_WHATSAPP = "https://wa.me/919838617502";
 
 export function inquiryWhatsAppHref(extra?: string): string {
-  const text = `Namaste, I want to list my Banaras business on Banaras Yellow Page.${extra ? ` ${extra}` : ""}`;
+  const text = `Namaste, I want to list my Banaras business on BANARAS YELLOW PAGE.${extra ? ` ${extra}` : ""}`;
   return `${DESK_WHATSAPP}?text=${encodeURIComponent(text)}`;
 }
 
@@ -70,7 +70,7 @@ type ListSubmissionDetails = {
 
 export function listSubmissionWhatsAppHref(details: ListSubmissionDetails): string {
   const text = [
-    "Namaste, I want to list my business on Banaras Yellow Page.",
+    "Namaste, I want to list my business on BANARAS YELLOW PAGE.",
     "",
     `Business: ${details.name}`,
     `Category: ${details.categoryLabel}`,

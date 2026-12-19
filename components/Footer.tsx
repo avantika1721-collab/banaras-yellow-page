@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div>
-          <p className="footer-mark">Banaras Yellow Page</p>
+          <p className="footer-mark">BANARAS YELLOW PAGE</p>
           <p className="hindi footer-hindi">हर जरूरत का एक पता!</p>
           <p>The Digital Yellow Pages & City Discovery Platform of Banaras.</p>
           <p>
