@@ -18,7 +18,7 @@ export function Footer() {
             </a>
           </p>
           <p>
-            <a href="mailto:hello@banarasyellowpage.com">hello@banarasyellowpage.com</a>
+            <a href="mailto:sparrowdesign17@gmail.com">sparrowdesign17@gmail.com</a>
           </p>
         </div>
         <div>
