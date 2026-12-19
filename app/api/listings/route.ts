@@ -1,13 +1,18 @@
 import { categoryBySlug, categoryName, planLabel } from "@/lib/catalog";
 import { databaseConfigured } from "@/lib/db";
 import { listSubmissionWhatsAppHref } from "@/lib/links";
-import { createListing, listingCount } from "@/lib/listings";
+import { createListing, listListings, listingCount, toPublic } from "@/lib/listings";
 import { clientKey, guardPublicWrite } from "@/lib/owner";
 import { allow } from "@/lib/rate";
 import { parsePublicListing } from "@/lib/validators";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+export async function GET() {
+  const listings = await listListings();
+  return Response.json(listings.map(toPublic), { headers: { "cache-control": "no-store" } });
+}
 
 export async function POST(request: Request) {
   const blocked = guardPublicWrite(request);
