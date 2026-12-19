@@ -37,6 +37,7 @@ export const CATEGORIES: Category[] = [
   { slug: "travel", name: "Travel & Taxi", searchName: "Travel & Taxi", hub: "services", search: true, highlight: "travel" },
   { slug: "events", name: "Marriage Halls & Events", searchName: "Marriage Halls & Events", hub: "services", search: true, highlight: "others" },
   { slug: "home", name: "Plumbers, Electricians & Home Services", searchName: "Home & Other Services", hub: "services", search: true, highlight: "others" },
+  { slug: "design", name: "Graphic Design & Printing", searchName: "Graphic Design & Printing", hub: "services", search: true, highlight: "others" },
 ];
 
 export const HUBS: { id: HubId; index: string; title: string; lede: string; note: string }[] = [
@@ -72,7 +73,7 @@ export const HIGHLIGHTS: { key: HighlightKey; label: string; slugs: string[] }[]
   { key: "travel", label: "Travel", slugs: ["travel", "tours"] },
   { key: "education", label: "Education", slugs: ["coaching"] },
   { key: "salon", label: "Salon", slugs: ["salon"] },
-  { key: "others", label: "Others", slugs: ["events", "home", "ghats", "tourist"] },
+  { key: "others", label: "Others", slugs: ["events", "home", "design", "ghats", "tourist"] },
 ];
 
 export const AREAS = [
@@ -84,6 +85,7 @@ export const AREAS = [
   "Cantt",
   "Rathyatra",
   "Chowk",
+  "Vishweshwarganj",
 ] as const;
 
 export type Area = (typeof AREAS)[number];
