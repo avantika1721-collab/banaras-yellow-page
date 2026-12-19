@@ -1,3 +1,5 @@
+import { BrandLogo, BrandWordmark } from "@/components/BrandLogo";
+
 export function Header() {
   return (
     <header className="site-header">
@@ -6,13 +8,8 @@ export function Header() {
       </a>
       <div className="wrap header-row">
         <a className="brand" href="/">
-          <span className="brand-mark" aria-hidden="true">
-            BY
-          </span>
-          <span className="brand-text">
-            <span className="brand-name">BANARAS YELLOW PAGE</span>
-            <span className="brand-domain">banarasyellowpage.com</span>
-          </span>
+          <BrandLogo className="brand-mark" size={42} />
+          <BrandWordmark className="brand-text" />
         </a>
         <a className="btn btn-ink header-cta" href="/list">
           <span className="cta-long">List your business</span>
