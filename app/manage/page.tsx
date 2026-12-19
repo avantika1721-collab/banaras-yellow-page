@@ -12,7 +12,7 @@ export default async function ManagePage() {
     return (
       <main id="content" className="desk">
         <h1>Listings desk</h1>
-        <p>The listings desk is for the person who runs Banaras Yellow Page. Open this page while signed in to edit, verify, or remove listings.</p>
+        <p>The listings desk is for the person who runs BANARAS YELLOW PAGE. Open this page while signed in to edit, verify, or remove listings.</p>
       </main>
     );
   }
