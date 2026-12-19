@@ -1,6 +1,7 @@
 import { categoryBySlug, type PlanId } from "./catalog";
-import { sql } from "./db";
+import { databaseConfigured, sql } from "./db";
 import { splitServices } from "./links";
+import { SAMPLE_LISTINGS } from "./sample-listings";
 import type { ListingInput, OwnerPatch } from "./validators";
 import { badgesForPlan } from "./validators";
 
@@ -73,7 +74,19 @@ const ORDER = `order by is_featured desc,
   case plan when 'plus' then 0 when 'premium' then 1 when 'founding' then 2 else 3 end,
   name asc`;
 
+function sortListings(listings: Listing[]): Listing[] {
+  return [...listings].sort((a, b) => {
+    if (a.featured !== b.featured) return a.featured ? -1 : 1;
+    const byPlan = planRank(a.plan) - planRank(b.plan);
+    if (byPlan !== 0) return byPlan;
+    return a.name.localeCompare(b.name);
+  });
+}
+
 export async function listListings(): Promise<Listing[]> {
+  if (!databaseConfigured()) {
+    return sortListings(SAMPLE_LISTINGS);
+  }
   const rows = await sql<Record<string, unknown>>(
     `select ${COLUMNS} from listings ${ORDER} limit 500`,
   );
@@ -81,6 +94,9 @@ export async function listListings(): Promise<Listing[]> {
 }
 
 export async function getListing(id: string): Promise<Listing | null> {
+  if (!databaseConfigured()) {
+    return SAMPLE_LISTINGS.find((listing) => listing.id === id) ?? null;
+  }
   const rows = await sql<Record<string, unknown>>(
     `select ${COLUMNS} from listings where id = $1`,
     [id],
@@ -89,6 +105,9 @@ export async function getListing(id: string): Promise<Listing | null> {
 }
 
 export async function submittedCount(): Promise<number> {
+  if (!databaseConfigured()) {
+    return 0;
+  }
   const rows = await sql<{ n: number | string }>(
     "select count(*)::int as n from listings where is_sample = false",
   );
@@ -203,6 +222,9 @@ export async function deleteSamples(): Promise<number> {
 }
 
 export async function listingCount(): Promise<number> {
+  if (!databaseConfigured()) {
+    return SAMPLE_LISTINGS.length;
+  }
   const rows = await sql<{ n: number | string }>("select count(*)::int as n from listings");
   return Number(rows[0]?.n ?? 0);
 }
