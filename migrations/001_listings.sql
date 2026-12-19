@@ -48,7 +48,7 @@ insert into listings (
   'Sparrow Design means Special Design! Varanasi graphic design studio led by Rameshwar Sharma with 24+ years of experience in branding, flyers, brochures, Hindi content, and custom wooden, aluminium, and tabletop standees.',
   'Graphic Design, Branding & Logos, Flyers & Brochures, Wooden Standees, Aluminium Standees, Tabletop Standees, Hindi Content Writing',
   null,
-  null,
+  '@sparrow__design',
   'founding',
   true,
   true,

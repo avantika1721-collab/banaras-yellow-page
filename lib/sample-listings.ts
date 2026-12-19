@@ -26,7 +26,7 @@ export const SAMPLE_LISTINGS: Listing[] = [
       "Hindi Content Writing",
     ],
     website: null,
-    instagram: null,
+    instagram: "@sparrow__design",
     plan: "founding",
     verified: true,
     premium: true,
