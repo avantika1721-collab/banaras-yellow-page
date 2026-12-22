@@ -8,7 +8,7 @@ export function Header() {
       </a>
       <div className="wrap header-row">
         <a className="brand" href="/">
-          <BrandLogo className="brand-mark" size={42} />
+          <BrandLogo className="brand-mark brand-logo-ring" priority />
           <BrandWordmark className="brand-text" />
         </a>
         <a className="btn btn-ink header-cta" href="/list">

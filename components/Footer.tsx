@@ -8,7 +8,7 @@ export function Footer() {
       <div className="wrap footer-grid">
         <div>
           <div className="footer-brand">
-            <BrandLogo size={44} title="Banaras Yellow Page" />
+            <BrandLogo className="footer-brand-mark brand-logo-ring" title="BANARAS YELLOW PAGE" />
             <p className="footer-mark">BANARAS YELLOW PAGE</p>
           </div>
           <p className="hindi footer-hindi">हर जरूरत का एक पता!</p>
