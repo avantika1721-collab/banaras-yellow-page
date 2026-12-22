@@ -75,10 +75,22 @@ h1, h2, h3, p { margin: 0; }
   min-height: 68px;
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-logo-ring {
+  border-radius: 9999px;
+  border: 1.5px solid #141414;
+  box-shadow: 0 1px 4px rgba(20, 20, 20, 0.22);
+  object-fit: cover;
+}
 .brand-mark {
   flex-shrink: 0;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+.footer-brand-mark {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
   display: block;
 }
 .brand-text { display: flex; flex-direction: column; }
@@ -484,6 +496,14 @@ textarea { min-height: 120px; resize: vertical; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 @media (min-width: 720px) {
+  .brand-mark {
+    width: 52px;
+    height: 52px;
+  }
+  .footer-brand-mark {
+    width: 56px;
+    height: 56px;
+  }
   .search-row, .form-grid { grid-template-columns: 1fr 1fr; }
   .span-2 { grid-column: span 2; }
   .search-card { grid-template-columns: 1fr auto; align-items: flex-end; }
